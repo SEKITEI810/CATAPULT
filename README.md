@@ -56,8 +56,6 @@ On top of the one knob sit the fine-tuning macros the community kept asking for.
 - Freeze: holds the reverb and delay tails. For stretching tails across DJ transitions.
 - DROP: slams Intensity to 0. RANDOM: randomizes preset and macros, for escaping the everyone-sounds-the-same trap.
 
-The demo renders (`dist/demo/`) run a 150 BPM hardstyle-style loop through each preset: 2 bars dry, a 4-bar ramp from 0 to 110%, then a snap back to 0% at bar 7.
-
 ## Install
 
 Distribution is the Ferritron build only (Ztraqto's Ferritron framework, Rust). The editor is HTML/JS shown through WebView2, and factory presets are included for the DAW preset browser.
@@ -71,16 +69,15 @@ Distribution is the Ferritron build only (Ztraqto's Ferritron framework, Rust). 
 
 Ferritron has no Linux editor yet, so the Linux build is audio-only (use the DAW's generic parameter UI). CLAP goes to `~/.clap/`, VST3 to `~/.vst3/`.
 
-The direct wrappers (CLAP/VST3 APIs written by hand) remain in `plugin/` but are no longer part of distribution or testing. The GUI screenshots in `dist/demo/gui_*.png` come from that direct renderer; the web editor mirrors the same layout, colours and fonts.
+The direct wrappers (CLAP/VST3 APIs written by hand) remain in `plugin/` but are no longer part of distribution or testing. The web editor mirrors that direct renderer's layout, colours and fonts.
 
 ## Building from source
 
 The DSP core is `src/endless_grin.h` (header-only C++17, no dependencies).
 
 ```sh
-# DSP tests and demo renders
+# DSP tests
 g++ -O2 -std=c++17 -o /tmp/egrin_test tools/dsp_test.cpp && /tmp/egrin_test
-g++ -O2 -std=c++17 -o /tmp/egrin_demo tools/render_demo.cpp && /tmp/egrin_demo out
 
 # Ferritron build (needs Rust, CLAP_SDK_DIR / VST3_SDK_DIR)
 cd ferritron
@@ -111,7 +108,6 @@ DSP unit tests (`tools/dsp_test.cpp`): all passing.
 - Shepard tone: energy in the 880 Hz band cycles over a 70× range
 - Frequency shifter: with a 4 kHz tone (Tightrope, 65%) the shifted component shows up in the 4.06–4.24 kHz band (near zero on Soft)
 - Breaking Point / Tightrope: RMS 0.000 at 110% (complete silence)
-- Demo band balance (Breaking Point): the low band (40–150 Hz) drops from 78% to 0.9% at the climax while the high band takes 77%
 - Oversized input (amplitude 2.5) still peaks at 0.503
 - CPU: 10 s of stereo processed in 582 ms (5.8% of real time)
 

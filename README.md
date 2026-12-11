@@ -99,31 +99,6 @@ cargo ferritron bundle catapult --target x86_64-pc-windows-gnu
 
 Ferritron is vendored under `deps/ferritron` (rev 33a17e0). Small patches in the `ferritron-build` and `ferritron-vst3` build scripts statically link libstdc++ on Windows-GNU; without them the DAW machine would need MinGW runtime DLLs.
 
-## Test results (measured 2026-12-11)
-
-DSP unit tests (`tools/dsp_test.cpp`): all passing.
-
-- 0% null: max|out−in| = 0
-- Halfway Up at 100%: 60 Hz at −66.0 dB, 12 kHz at −2.2 dB. At 40% the 60 Hz point is already −64.4 dB (front-loaded curve)
-- Macros: Mix=0 is fully dry, Filter=0 brings 60 Hz back to −3.8 dB, Low Keep=100 puts 60 Hz at +1.1 dB, Space=0 leaves no tail, Riser=0 keeps silent input silent
-- Level Match: broadband-noise RMS differs by +1.9 dB between 0% and 80% (steadier than a fixed makeup gain)
-- Freeze: tail RMS 3–4 s after input stops is 0.074, against 0.000001 unfrozen
-- Fall mode: 12 kHz at −108 dB, 60 Hz at −1.3 dB (only the top closes)
-- Curve Late: 200 Hz at 40% is −6.2 dB, against −32.6 dB for Natural
-- Warm Up at 100%: 400 Hz at +3.1 dB, 60 Hz at −35.3 dB
-- Noise riser (silent input): RMS 0.181 at 100%, 0.024 at 40%
-- Shepard tone: energy in the 880 Hz band cycles over a 70× range
-- Frequency shifter: with a 4 kHz tone (Tightrope, 65%) the shifted component shows up in the 4.06–4.24 kHz band (near zero on Soft)
-- Breaking Point / Tightrope: RMS 0.000 at 110% (complete silence)
-- Oversized input (amplitude 2.5) still peaks at 0.503
-- CPU: 10 s of stereo processed in 582 ms (5.8% of real time)
-
-The Ferritron build passes 7 Harness tests (0% null, low-end removal, 110% duck, riser from silence, state roundtrip with macros, mono bus, no memory growth). The direct wrappers' host tests (14 parameters, 0% null, 60 Hz attenuation, sample-accurate automation, state save/load, GUI creation) also pass in full. The DSP suite has 28 checks.
-
-Memory-leak verification (2026-12-11): the DSP core shows no leaks under ASan+LSan across 300 create/destroy cycles and 10 minutes of parameter churn, RSS stays flat (one +1.6 MB step when switching to 96 kHz buffers), and process() allocates zero times. The CLAP build is clean across 100 create/destroy cycles with two activations, state roundtrips and GUI snapshots each. The VST3 build is LSan-clean. This process caught and fixed two latent bugs in the direct wrappers (CLAP start/stop_processing never assigned, an extra addRef on the VST3 editor view).
-
-The Windows binaries have only had their PE exports (`clap_entry` / `GetPluginFactory`) and DLL dependencies checked. Real-DAW verification is still pending — load it in FL Studio or similar and first confirm that 0% changes nothing and 100% removes the low end.
-
 ## Credits
 
 CATAPULT is built on [Ferritron](https://github.com/Ztraqto/Ferritron) by Ztraqto, a Rust audio-plugin framework. Ferritron handles the CLAP/VST3 packaging, the WebView2 editor, and the Harness test setup used to verify the build without a DAW. The DSP core is original C++; Ferritron is what turns it into installable plugins.

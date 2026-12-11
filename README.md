@@ -99,6 +99,10 @@ cargo ferritron bundle catapult --target x86_64-pc-windows-gnu
 
 Ferritron is vendored under `deps/ferritron` (rev 33a17e0). Small patches in the `ferritron-build` and `ferritron-vst3` build scripts statically link libstdc++ on Windows-GNU; without them the DAW machine would need MinGW runtime DLLs.
 
+## Development
+
+CATAPULT is vibe-coded: it was designed and built in collaboration with an AI assistant (Muse), with a human directing the sound targets, feature choices and final calls. The DSP is checked with unit tests, host tests and memory-leak tests rather than by ear alone; real-DAW listening checks on Windows are still pending.
+
 ## Credits
 
 CATAPULT is built on [Ferritron](https://github.com/Ztraqto/Ferritron) by Ztraqto, a Rust audio-plugin framework. Ferritron handles the CLAP/VST3 packaging, the WebView2 editor, and the Harness test setup used to verify the build without a DAW. The DSP core is original C++; Ferritron is what turns it into installable plugins.

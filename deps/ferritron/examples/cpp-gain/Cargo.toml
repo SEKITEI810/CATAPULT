@@ -1,0 +1,20 @@
+[package]
+name = "cpp-gain"
+description = "Ferritron C++ example: a gain plugin written in C++ with ferritron.hpp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Only the format adapters: the plugin itself is C++ (src/gain.cpp).
+# The core's default parts (the C ABI host has no `ferritron` crate to choose them).
+ferritron-core = { workspace = true, features = ["mcp", "directlink", "share", "isolation", "hot-reload"] }
+ferritron-vst3.workspace = true
+ferritron-clap.workspace = true
+
+[build-dependencies]
+cc = "1"

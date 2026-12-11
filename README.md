@@ -1,126 +1,126 @@
 # CATAPULT
 
-ワンノブ・ビルドアップ用エフェクト。Intensity ノブを上げていくと音が細く遠くなって緊張感が溜まり、0% に一気に戻すとドロップになる。投石機（カタパルト）を引いて溜めて放つイメージで、7つのプリセットは Soft から Extreme まで段階的に効きが強くなる。
+A one-knob build-up effect. Turn Intensity up and the sound gets thinner and more distant as tension builds; snap it back to 0% for the drop. The name comes from the catapult image — pull back, store tension, release. Seven presets run from Soft to Extreme in stages of intensity.
 
-中身は公開情報（レビュー記事とプリセット分解）から再構成した自前の DSP で、他社製品のコードやアセットは使っていない。プラグイン名とプリセット名も独自のもの。チェーンは次の順で組んである。
+The DSP is an original reconstruction from public information (reviews and preset breakdowns). No third-party code or assets. The plugin and preset names are also original. The chain runs in this order:
 
-1. 24dB/oct のハイパススイープ（TPT SVF を2段。前半から効くカーブで、40% でも低音がはっきり細る）
-2. プレゼンス持ち上げ（3.2kHz）とエアシェルフ（7kHz〜）の EQ ムーブ
-3. 2倍オーバーサンプリングの tanh サチュレーション
-4. バーバーポール・フェイザー（120Hz→6kHz を指数スイープする全域通過フィルタ2系統をクロスフェード）
-5. バーバーポール・周波数シフター（音そのものを際限なく上昇させる。リバーブ／ディレイへのセンド前段にあるので、残響も一緒に上がっていく）
-6. リバーブへのセンド（Freeverb 方式、8コム+4オールパス）
-7. テンポ同期のピンポンディレイ（付点8分、ホストのテンポに追従）
-8. ノイズライザー（入力エンベロープ＋LFO でフィルタと音量を変調）
-9. シェパードトーン（9 partial、対数周波数で循環）
-10. M/S ワイドニング
-11. リンクド・バスコンプレッサとソフトシーリング
+1. 24 dB/oct high-pass sweep (two cascaded TPT SVFs, front-loaded curve — the low end is already clearly thinner at 40%)
+2. Presence lift (3.2 kHz) and air shelf (7 kHz+) EQ moves
+3. 2× oversampled tanh saturation
+4. Barber-pole phaser (two all-pass networks crossfaded, sweeping 120 Hz → 6 kHz exponentially)
+5. Barber-pole frequency shifter (the sound itself rises endlessly; it sits before the reverb/delay sends, so the echoes rise with it)
+6. Reverb send (Freeverb-style, 8 combs + 4 allpasses)
+7. Tempo-synced ping-pong delay (dotted eighth, follows host tempo)
+8. Noise riser (filter and level modulated by the input envelope plus an LFO)
+9. Shepard tone (9 partials cycling on a log-frequency scale)
+10. M/S widening
+11. Linked bus compressor and soft ceiling
 
-Intensity 0% ではビット単位で無加工（ドライと完全一致）。100% を超えると出力が絞られ、Hard / Extreme では 110% で完全な無音になる（Medium もほぼ無音）。本家と同じ挙動。
+At 0% Intensity the output is bit-identical to the dry signal. Past 100% the output ducks down, and Hard / Extreme reach complete silence at 110% (Medium is nearly silent too).
 
-## プリセット
+## Presets
 
-| # | 名前 | 段階 | ハイパス上限 | 備考 |
-|---|------|------|--------------|------|
-| 1 | Warm Up | Soft | 220Hz | リバーブのみ |
-| 2 | Echo Drift | Soft | 220Hz | ディレイ追加 |
-| 3 | Halfway Up | Medium | 9kHz | ハイパス全開 |
-| 4 | Spiral | Medium | 9kHz | ディレイ追加（初期値） |
-| 5 | Tightrope | Hard | 14kHz | ノイズ+シェパード追加 |
-| 6 | Freefall | Hard | 14kHz | ディレイも全部入り |
-| 7 | Breaking Point | Extreme | 16kHz | 全部最大、110%で完全ダック |
+| # | Name | Tier | HP max | Notes |
+|---|------|------|--------|-------|
+| 1 | Warm Up | Soft | 220 Hz | Reverb only |
+| 2 | Echo Drift | Soft | 220 Hz | Adds delay |
+| 3 | Halfway Up | Medium | 9 kHz | Full high-pass sweep |
+| 4 | Spiral | Medium | 9 kHz | Adds delay (default) |
+| 5 | Tightrope | Hard | 14 kHz | Adds noise + Shepard |
+| 6 | Freefall | Hard | 14 kHz | Everything, delay included |
+| 7 | Breaking Point | Extreme | 16 kHz | Everything at max, full duck at 110% |
 
-プリセット名は緊張感の段階を表す独自の命名（Warm Up → Breaking Point）。
+The preset names are an original scale of tension, Warm Up → Breaking Point.
 
-## 使い方
+## Usage
 
-- Intensity: 0〜110%。オートメーションでビルドアップ区間に合わせて上げるのが基本。ドラッグは上下、Shift で微調整、ダブルクリックで 0 に戻る。右のテンションメーターが同じ値をバーでも表示する。
-- GUI は 560×560 の正方形、ミニマルな構成。細いリングのノブ中央に数値表示、右に細いテンションバー、下にプリセット切り替えとマクロコントロール。フォントは Inter（Light / Medium）を埋め込み。
-- Preset: 前後ボタンかドットで切り替え。
-- Bypass: 画面右上。DAW 側のバイパスでも同じ。
+- Intensity: 0–110%. Automate it across the build-up section. Drag vertically, Shift for fine adjustment, double-click to return to 0. The tension meter on the right shows the same value as a bar.
+- The GUI is a 560×560 square with a minimal layout: a thin ring knob with a centre readout, a thin tension bar on the right, preset switching and macro controls along the bottom. Inter (Light / Medium) is embedded.
+- Preset: switch with the prev/next buttons or the dots.
+- Bypass: top right of the editor. The DAW's own bypass does the same thing.
 
-### マクロコントロール
+### Macro controls
 
-ワンノブの上に、コミュニティで要望の多かった微調整用マクロを載せてある。下段のミニノブ（ドラッグ／ホイール、ダブルクリックで初期値）とテキスト切り替えで操作する。全て DAW のオートメーション対象。
+On top of the one knob sit the fine-tuning macros the community kept asking for. The mini knobs along the bottom (drag or wheel, double-click to reset) and the text cyclers next to them control them. Everything is automatable from the DAW.
 
-- Mix: ドライ／ウェットのブレンド（0〜100%）。0 で完全ドライ。
-- Space: リバーブとディレイの量（0〜100%）。空間系が強すぎる／弱すぎる時の調整用。
-- Riser: ノイズ・シェパード・周波数シフターの量（0〜100%）。0 で生成系ライザーが消える。
-- Filter: フィルタスイープの深さ（0〜100%）。0 でスイープ無効。
-- Low Keep: ドライの低域（110Hz 以下）を並列で混ぜる量（0〜100%）。キックの芯を残したまま上だけ細らせたい時に。
-- Output: −24〜+12dB の出力トリム。
-- Curve: ノブの効き方。Natural（前半から効く）／Linear（1:1）／Late（前半は緩やか）。
-- Sync: ディレイの音価。付点8分／8分／4分／付点4分／16分／8分3連。
-- Dir: Rise（通常のビルドアップ）／Fall（ローパスが閉じていき、ライザーも下降するダウンリフター方向）。
-- Match: Level Match。スイープで失われる音量を自動補正して、ビルドアップ中の音量感を保つ（初期値 On）。
-- Freeze: リバーブとディレイの残響を保持する。DJ のトランジションでテールを伸ばしたい時に。
-- DROP: Intensity を即座に 0 へ。RANDOM: プリセットとマクロをランダム化（定番化した音から逃げる用）。
+- Mix: dry/wet blend (0–100%). 0 is fully dry.
+- Space: reverb and delay amount (0–100%), for when the ambience is too strong or too weak.
+- Riser: noise, Shepard and frequency-shifter amount (0–100%). 0 removes the generated risers.
+- Filter: filter sweep depth (0–100%). 0 disables the sweep.
+- Low Keep: how much of the dry low end (below 110 Hz) is mixed back in parallel (0–100%). Keeps the kick's body while the top thins out.
+- Output: −24 to +12 dB output trim.
+- Curve: how the knob engages. Natural (front-loaded) / Linear (1:1) / Late (gentle at first).
+- Sync: delay note value. Dotted 8th / 8th / Quarter / Dotted Quarter / 16th / 8th Triplet.
+- Dir: Rise (normal build-up) / Fall (a low-pass closes down and the risers fall — downlifter direction).
+- Match: Level Match. Compensates for the level lost to the sweep so the build-up keeps its loudness (on by default).
+- Freeze: holds the reverb and delay tails. For stretching tails across DJ transitions.
+- DROP: slams Intensity to 0. RANDOM: randomizes preset and macros, for escaping the everyone-sounds-the-same trap.
 
-デモ音源（`dist/demo/`）は 150BPM のハードスタイル風ループに、2小節ドライ→4小節かけて 0→110%→7小節目で 0% にスナップ、という流れをプリセットごとにレンダリングしたもの。
+The demo renders (`dist/demo/`) run a 150 BPM hardstyle-style loop through each preset: 2 bars dry, a 4-bar ramp from 0 to 110%, then a snap back to 0% at bar 7.
 
-## インストール
+## Install
 
-配布は Ferritron 版（Ztraqto の Ferritron フレームワーク、Rust）に一本化してある。エディタは HTML/JS（WebView2 で表示）。DAW のプリセットブラウザ用にファクトリープリセットも入っている。
+Distribution is the Ferritron build only (Ztraqto's Ferritron framework, Rust). The editor is HTML/JS shown through WebView2, and factory presets are included for the DAW preset browser.
 
-### Windows（`dist/windows/`）
+### Windows (`dist/windows/`)
 
-- CLAP: `CATAPULT.clap` と `WebView2Loader.dll` を `C:\Program Files\Common Files\CLAP\` に置く。WebView2Loader.dll はプラグインと同じフォルダに無いと読み込めない（WebView2 ランタイム自体は Windows 11 に標準搭載、Windows 10 でも大抵入っている）。
-- VST3: `CATAPULT.vst3` フォルダごと `C:\Program Files\Common Files\VST3\` に置く。WebView2Loader.dll はバンドル内の `Contents\x86_64-win\` に入れてある。
+- CLAP: put `CATAPULT.clap` and `WebView2Loader.dll` in `C:\Program Files\Common Files\CLAP\`. The plugin will not load without WebView2Loader.dll next to it. The WebView2 runtime itself ships with Windows 11 and is usually present on Windows 10.
+- VST3: put the whole `CATAPULT.vst3` folder in `C:\Program Files\Common Files\VST3\`. WebView2Loader.dll is inside the bundle under `Contents\x86_64-win\`.
 
-### Linux（`dist/linux/`）
+### Linux (`dist/linux/`)
 
-Ferritron は Linux のエディタ未対応なので、Linux 版は音だけ出る（パラメータは DAW 側の汎用 UI で操作）。CLAP は `~/.clap/`、VST3 は `~/.vst3/` へ。
+Ferritron has no Linux editor yet, so the Linux build is audio-only (use the DAW's generic parameter UI). CLAP goes to `~/.clap/`, VST3 to `~/.vst3/`.
 
-直書き版（CLAP/VST3 API を直接叩いたラッパー）はソースツリーの `plugin/` に残してあるが、配布とテストの対象からは外した。GUI のデザイン確認用スクリーンショット（`dist/demo/gui_*.png`）はこの直書き版の描画で、Web エディタも同じレイアウト・配色・フォントに合わせてある。
+The direct wrappers (CLAP/VST3 APIs written by hand) remain in `plugin/` but are no longer part of distribution or testing. The GUI screenshots in `dist/demo/gui_*.png` come from that direct renderer; the web editor mirrors the same layout, colours and fonts.
 
-## ソースからビルド
+## Building from source
 
-DSP コアは `src/endless_grin.h`（ヘッダオンリー C++17、依存なし）。
+The DSP core is `src/endless_grin.h` (header-only C++17, no dependencies).
 
 ```sh
-# DSP テストとデモ生成
+# DSP tests and demo renders
 g++ -O2 -std=c++17 -o /tmp/egrin_test tools/dsp_test.cpp && /tmp/egrin_test
 g++ -O2 -std=c++17 -o /tmp/egrin_demo tools/render_demo.cpp && /tmp/egrin_demo out
 
-# Ferritron 版（要 Rust、CLAP_SDK_DIR / VST3_SDK_DIR）
+# Ferritron build (needs Rust, CLAP_SDK_DIR / VST3_SDK_DIR)
 cd ferritron
 cargo test
 cargo ferritron bundle catapult
-# Windows 向け（posix スレッドモデルの MinGW が必要）
+# Windows target (needs a posix-thread-model MinGW)
 CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc-posix \
 CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc-posix \
 CXX_x86_64_pc_windows_gnu=x86_64-w64-mingw32-g++-posix \
 cargo ferritron bundle catapult --target x86_64-pc-windows-gnu
 ```
 
-Ferritron は `deps/ferritron` のローカルチェックアウト（rev 33a17e0）を使う。Windows-GNU で libstdc++ を静的リンクするための小さなパッチが `ferritron-build` と `ferritron-vst3` の build.rs に入っている。これが無いと DAW 機に MinGW のランタイム DLL が要る。
+Ferritron is vendored under `deps/ferritron` (rev 33a17e0). Small patches in the `ferritron-build` and `ferritron-vst3` build scripts statically link libstdc++ on Windows-GNU; without them the DAW machine would need MinGW runtime DLLs.
 
-## テスト結果（2026-12-11 実測）
+## Test results (measured 2026-12-11)
 
-DSP 単体テスト（`tools/dsp_test.cpp`）: 全項目パス。
+DSP unit tests (`tools/dsp_test.cpp`): all passing.
 
-- 0% ヌル: max|out−in| = 0
-- Halfway Up 100%: 60Hz が −66.0dB、12kHz が −2.2dB。40% でも 60Hz は −64.4dB（前半から効くカーブ）
-- マクロ実測: Mix=0 で完全ドライ、Filter=0 で 60Hz が −3.8dB まで回復、Low Keep=100 で 60Hz が +1.1dB、Space=0 で残響ゼロ、Riser=0 で無音入力が無音のまま
-- Level Match: 広帯域ノイズの RMS が 0% と 80% で +1.9dB 差（補正なしの固定メイクアップより安定）
-- Freeze: 入力停止後 3〜4 秒時点の残響 RMS が通常時 0.000001 に対して 0.074 を維持
-- Fall モード: 12kHz が −108dB、60Hz は −1.3dB（上だけ閉じる）
-- Curve Late: 40% 時点の 200Hz が Natural の −32.6dB に対して −6.2dB
-- Warm Up 100%: 400Hz が +3.1dB、60Hz が −35.3dB
-- ノイズライザー（無音入力）: 100% で RMS 0.181、40% で 0.024
-- シェパードトーン: 880Hz 帯域のエネルギーが 70 倍の範囲で循環
-- 周波数シフター: 4kHz トーン（Tightrope 65%）で 4.06〜4.24kHz 帯域にシフト成分を確認（Soft ではほぼゼロ）
-- Breaking Point / Tightrope: 110% で RMS 0.000（完全無音）
-- デモ音源の帯域推移（Breaking Point）: 低域（40〜150Hz）の割合が 78% → クライマックスで 0.9% まで低下し、高域が 77% を占める
-- 過大入力（振幅2.5）でもピーク 0.503 で頭打ち
-- CPU: ステレオ10秒を 582ms で処理（実時間の 5.8%）
+- 0% null: max|out−in| = 0
+- Halfway Up at 100%: 60 Hz at −66.0 dB, 12 kHz at −2.2 dB. At 40% the 60 Hz point is already −64.4 dB (front-loaded curve)
+- Macros: Mix=0 is fully dry, Filter=0 brings 60 Hz back to −3.8 dB, Low Keep=100 puts 60 Hz at +1.1 dB, Space=0 leaves no tail, Riser=0 keeps silent input silent
+- Level Match: broadband-noise RMS differs by +1.9 dB between 0% and 80% (steadier than a fixed makeup gain)
+- Freeze: tail RMS 3–4 s after input stops is 0.074, against 0.000001 unfrozen
+- Fall mode: 12 kHz at −108 dB, 60 Hz at −1.3 dB (only the top closes)
+- Curve Late: 200 Hz at 40% is −6.2 dB, against −32.6 dB for Natural
+- Warm Up at 100%: 400 Hz at +3.1 dB, 60 Hz at −35.3 dB
+- Noise riser (silent input): RMS 0.181 at 100%, 0.024 at 40%
+- Shepard tone: energy in the 880 Hz band cycles over a 70× range
+- Frequency shifter: with a 4 kHz tone (Tightrope, 65%) the shifted component shows up in the 4.06–4.24 kHz band (near zero on Soft)
+- Breaking Point / Tightrope: RMS 0.000 at 110% (complete silence)
+- Demo band balance (Breaking Point): the low band (40–150 Hz) drops from 78% to 0.9% at the climax while the high band takes 77%
+- Oversized input (amplitude 2.5) still peaks at 0.503
+- CPU: 10 s of stereo processed in 582 ms (5.8% of real time)
 
-Ferritron 版は Harness テスト7件パス（0% ヌル、低域除去、110% ダック、無音からのライザー生成、マクロ込みステート往復、モノラルバス、メモリ増加なし）。直書き版のホストテスト（14パラメータ、0% ヌル、60Hz 減衰、サンプル精度オートメーション、ステート保存・復元、GUI 生成）も全項目パス。DSP 単体テストは28件。
+The Ferritron build passes 7 Harness tests (0% null, low-end removal, 110% duck, riser from silence, state roundtrip with macros, mono bus, no memory growth). The direct wrappers' host tests (14 parameters, 0% null, 60 Hz attenuation, sample-accurate automation, state save/load, GUI creation) also pass in full. The DSP suite has 28 checks.
 
-メモリリーク検証（2026-12-11）: DSP コアは ASan+LSan で生成・破棄300回と10分間のパラメータ操作でもリーク報告なし、RSS は平坦（96kHz への切替でバッファが一度だけ約1.6MB 増える）、process() 中の確保はゼロ回。CLAP 版は生成・破棄100回（activate 2回ずつ、ステート往復、GUI スナップショット込み）でリークなし。VST3 版も LSan クリーン。この過程で直書き版の潜在バグ2件を発見・修正した（CLAP の start/stop_processing 未設定、VST3 エディタ View の参照カウント過剰）。
+Memory-leak verification (2026-12-11): the DSP core shows no leaks under ASan+LSan across 300 create/destroy cycles and 10 minutes of parameter churn, RSS stays flat (one +1.6 MB step when switching to 96 kHz buffers), and process() allocates zero times. The CLAP build is clean across 100 create/destroy cycles with two activations, state roundtrips and GUI snapshots each. The VST3 build is LSan-clean. This process caught and fixed two latent bugs in the direct wrappers (CLAP start/stop_processing never assigned, an extra addRef on the VST3 editor view).
 
-Windows バイナリは PE のエクスポート（`clap_entry` / `GetPluginFactory`）と依存 DLL を確認しただけ。実機の DAW での動作確認はまだ。FL Studio 等で読み込んで、まず 0% で音が変わらないこと、100% で低音が消えることを確かめてほしい。
+The Windows binaries have only had their PE exports (`clap_entry` / `GetPluginFactory`) and DLL dependencies checked. Real-DAW verification is still pending — load it in FL Studio or similar and first confirm that 0% changes nothing and 100% removes the low end.
 
-## ライセンス
+## License
 
-DSP コアと直書きラッパーは自作。Ferritron は MIT OR Apache-2.0。CLAP ヘッダは MIT、VST3 SDK は Steinberg のライセンス（SDK 自体は同梱していない）。GUI のフォントは Inter（Rasmus Andersson、SIL Open Font License 1.1）で、Light / Medium にインスタンス化して Latin 文字だけにサブセットし埋め込んでいる。
+The DSP core and direct wrappers are original work. Ferritron is MIT OR Apache-2.0. The CLAP headers are MIT; the VST3 SDK is under Steinberg's license (the SDK itself is not bundled). The GUI font is Inter (Rasmus Andersson, SIL Open Font License 1.1), instanced to Light / Medium, subset to Latin, and embedded.

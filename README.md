@@ -101,7 +101,7 @@ Ferritron is vendored under `deps/ferritron` (rev 33a17e0). Small patches in the
 
 ## Development
 
-CATAPULT is vibe-coded: it was designed and built in collaboration with an AI assistant (Muse), with a human directing the sound targets, feature choices and final calls. The DSP is checked with unit tests, host tests and memory-leak tests rather than by ear alone; real-DAW listening checks on Windows are still pending.
+Vibe-coded with Muse (AI-assisted), human-directed. Real-DAW listening checks on Windows are still pending.
 
 ## Credits
 

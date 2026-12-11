@@ -1,8 +1,10 @@
 # CATAPULT
 
+[![Powered by Ferritron](https://img.shields.io/badge/Powered_by-Ferritron-2ea44f)](https://github.com/Ztraqto/Ferritron)
+
 A one-knob build-up effect. Turn Intensity up and the sound gets thinner and more distant as tension builds; snap it back to 0% for the drop. The name comes from the catapult image — pull back, store tension, release. Seven presets run from Soft to Extreme in stages of intensity.
 
-The DSP is an original reconstruction from public information (reviews and preset breakdowns). No third-party code or assets. The plugin and preset names are also original. The chain runs in this order:
+The DSP is an original reconstruction from public information (reviews and preset breakdowns). No third-party DSP code or assets. The plugin and preset names are also original. The chain runs in this order:
 
 1. 24 dB/oct high-pass sweep (two cascaded TPT SVFs, front-loaded curve — the low end is already clearly thinner at 40%)
 2. Presence lift (3.2 kHz) and air shelf (7 kHz+) EQ moves

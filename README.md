@@ -62,6 +62,8 @@ Distribution is the Ferritron build only (Ztraqto's Ferritron framework, Rust). 
 
 ### Windows (`dist/windows/`)
 
+Easiest: run `CATAPULT-1.0.0-Setup.exe` from the GitHub release. It installs both formats into the standard folders and registers an uninstaller. The installer is unsigned, so SmartScreen may warn on first run. Manual install:
+
 - CLAP: put `CATAPULT.clap` and `WebView2Loader.dll` in `C:\Program Files\Common Files\CLAP\`. The plugin will not load without WebView2Loader.dll next to it. The WebView2 runtime itself ships with Windows 11 and is usually present on Windows 10.
 - VST3: put the whole `CATAPULT.vst3` folder in `C:\Program Files\Common Files\VST3\`. WebView2Loader.dll is inside the bundle under `Contents\x86_64-win\`.
 
@@ -76,6 +78,9 @@ The direct wrappers (CLAP/VST3 APIs written by hand) remain in `plugin/` but are
 The DSP core is `src/endless_grin.h` (header-only C++17, no dependencies).
 
 ```sh
+# Windows installer (NSIS; needs the Windows bundles in dist/windows/)
+makensis installer/catapult.nsi
+
 # DSP tests
 g++ -O2 -std=c++17 -o /tmp/egrin_test tools/dsp_test.cpp && /tmp/egrin_test
 

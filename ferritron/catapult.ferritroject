@@ -1,0 +1,75 @@
+[plugin]
+id         = "dev.sekitei.catapult"
+name       = "CATAPULT"
+vendor     = "SEKITEI810"
+version    = "1.0.0"
+categories = ["Filter", "Delay", "Reverb", "Modulation", "Distortion"]
+
+# One knob, seven presets. Behind Intensity sits a hidden chain
+# (sweep filter, reverb, ping-pong delay, noise riser, Shepard tone,
+# barber-pole phaser + frequency shifter, saturation) shaped by the
+# preset, with macro controls (Mix/Space/Riser/Filter/Low Keep/Level
+# Match/Curve/Delay Sync/Direction/Freeze) for fine-tuning.
+[params]
+intensity = { type = "float", range = [0, 110], default = 0, format = "%.1f%%" }
+preset    = { type = "enum", choices = ["Warm Up", "Echo Drift", "Halfway Up", "Spiral", "Tightrope", "Freefall", "Breaking Point"], default = "Spiral" }
+output    = { type = "float", range = [-24, 12], default = 0, display = "db" }
+mix       = { type = "float", range = [0, 100], default = 100, format = "%.0f%%" }
+space     = { type = "float", range = [0, 100], default = 100, format = "%.0f%%" }
+riser     = { type = "float", range = [0, 100], default = 100, format = "%.0f%%" }
+filter    = { type = "float", range = [0, 100], default = 100, format = "%.0f%%" }
+lowkeep   = { type = "float", range = [0, 100], default = 0, format = "%.0f%%" }
+levelmatch = { type = "enum", choices = ["Off", "On"], default = "On" }
+curve     = { type = "enum", choices = ["Natural", "Linear", "Late"], default = "Natural" }
+delaysync = { type = "enum", choices = ["Dotted 8th", "8th", "Quarter", "Dotted Quarter", "16th", "8th Triplet"], default = "Dotted 8th" }
+direction = { type = "enum", choices = ["Rise", "Fall"], default = "Rise" }
+freeze    = { type = "enum", choices = ["Off", "On"], default = "Off" }
+
+[view]
+backend    = "web"
+entry      = "ui"
+size       = [560, 560]
+background = "#101114"
+
+# Factory presets mirror the preset knob so DAW preset browsers work too.
+[presets.fist-in-the-air]
+name      = "Warm Up"
+preset    = "Warm Up"
+intensity = 0
+output    = 0
+
+[presets.helium-jumping]
+name      = "Echo Drift"
+preset    = "Echo Drift"
+intensity = 0
+output    = 0
+
+[presets.no-limit]
+name      = "Halfway Up"
+preset    = "Halfway Up"
+intensity = 0
+output    = 0
+
+[presets.face-melting-joy]
+name      = "Spiral"
+preset    = "Spiral"
+intensity = 0
+output    = 0
+
+[presets.smack-you-in-the-face]
+name      = "Tightrope"
+preset    = "Tightrope"
+intensity = 0
+output    = 0
+
+[presets.broken-teeth]
+name      = "Freefall"
+preset    = "Freefall"
+intensity = 0
+output    = 0
+
+[presets.dada-dynamite]
+name      = "Breaking Point"
+preset    = "Breaking Point"
+intensity = 0
+output    = 0

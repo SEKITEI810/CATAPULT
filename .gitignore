@@ -1,0 +1,18 @@
+# build outputs
+ferritron/target/
+plugin/build-vst3/
+plugin/build-win/
+plugin/*.clap
+out/
+dist/
+# SDKs: fetch locally (see README), do not commit
+deps/clap-1.2.2/
+deps/clap-latest/
+deps/vst3sdk/
+deps/clap.tgz
+# binary assets: fonts are embedded in plugin/fonts_embedded.h and ferritron/ui/style.css
+*.ttf
+*.png
+*.tgz
+*.spv
+*.f32

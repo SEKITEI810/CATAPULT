@@ -1,0 +1,18 @@
+[package]
+name = "catapult"
+description = "CATAPULT — one-knob build-up effect on the Ferritron framework; DSP core in C++"
+version = "1.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Local checkout at rev 33a17e006fc78a3a8536c2231c5e5387671ad003 with a
+# Windows-GNU static-libstdc++ patch in ferritron-build / ferritron-vst3.
+ferritron = { path = "../deps/ferritron/crates/ferritron", version = "2.1.0", features = ["vst3", "clap", "web"] }
+
+[build-dependencies]
+cc = "1"

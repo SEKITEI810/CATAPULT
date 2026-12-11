@@ -99,10 +99,6 @@ cargo ferritron bundle catapult --target x86_64-pc-windows-gnu
 
 Ferritron is vendored under `deps/ferritron` (rev 33a17e0). Small patches in the `ferritron-build` and `ferritron-vst3` build scripts statically link libstdc++ on Windows-GNU; without them the DAW machine would need MinGW runtime DLLs.
 
-## Development
-
-Vibe-coded with Muse (AI-assisted), human-directed. Real-DAW listening checks on Windows are still pending.
-
 ## Credits
 
 CATAPULT is built on [Ferritron](https://github.com/Ztraqto/Ferritron) by Ztraqto, a Rust audio-plugin framework. Ferritron handles the CLAP/VST3 packaging, the WebView2 editor, and the Harness test setup used to verify the build without a DAW. The DSP core is original C++; Ferritron is what turns it into installable plugins.
@@ -112,3 +108,5 @@ The GUI font is Inter by Rasmus Andersson (SIL Open Font License 1.1), instanced
 ## License
 
 The DSP core and direct wrappers are original work. Ferritron is MIT OR Apache-2.0. The CLAP headers are MIT; the VST3 SDK is under Steinberg's license (the SDK itself is not bundled). The GUI font is Inter (Rasmus Andersson, SIL Open Font License 1.1), instanced to Light / Medium, subset to Latin, and embedded.
+
+<sub>Vibe-coded with Muse (AI-assisted), human-directed. Real-DAW listening checks on Windows are still pending.</sub>

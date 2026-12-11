@@ -109,4 +109,4 @@ The GUI font is Inter by Rasmus Andersson (SIL Open Font License 1.1), instanced
 
 The DSP core and direct wrappers are original work. Ferritron is MIT OR Apache-2.0. The CLAP headers are MIT; the VST3 SDK is under Steinberg's license (the SDK itself is not bundled). The GUI font is Inter (Rasmus Andersson, SIL Open Font License 1.1), instanced to Light / Medium, subset to Latin, and embedded.
 
-<sub>Vibe-coded with Muse (AI-assisted), human-directed. Real-DAW listening checks on Windows are still pending.</sub>
+<sub>vibe-coded with Muse (AI-assisted), human-directed</sub>

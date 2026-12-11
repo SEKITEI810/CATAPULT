@@ -122,6 +122,12 @@ Memory-leak verification (2026-12-11): the DSP core shows no leaks under ASan+LS
 
 The Windows binaries have only had their PE exports (`clap_entry` / `GetPluginFactory`) and DLL dependencies checked. Real-DAW verification is still pending — load it in FL Studio or similar and first confirm that 0% changes nothing and 100% removes the low end.
 
+## Credits
+
+CATAPULT is built on [Ferritron](https://github.com/Ztraqto/Ferritron) by Ztraqto, a Rust audio-plugin framework. Ferritron handles the CLAP/VST3 packaging, the WebView2 editor, and the Harness test setup used to verify the build without a DAW. The DSP core is original C++; Ferritron is what turns it into installable plugins.
+
+The GUI font is Inter by Rasmus Andersson (SIL Open Font License 1.1), instanced to Light / Medium, subset to Latin, and embedded.
+
 ## License
 
 The DSP core and direct wrappers are original work. Ferritron is MIT OR Apache-2.0. The CLAP headers are MIT; the VST3 SDK is under Steinberg's license (the SDK itself is not bundled). The GUI font is Inter (Rasmus Andersson, SIL Open Font License 1.1), instanced to Light / Medium, subset to Latin, and embedded.
